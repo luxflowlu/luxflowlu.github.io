@@ -41,7 +41,7 @@ const key = decodeURIComponent(location.hash.slice(1));
 const button = document.getElementById('open');
 const fail = () => { document.getElementById('ok').hidden = true; document.getElementById('bad').hidden = false; };
 addEventListener('hashchange', () => location.reload());
-if (!/^wk_live_[A-Za-z0-9]{16,64}$/.test(key)) fail();
+if (!/^wk_live_[A-Za-z0-9_-]{16,64}$/.test(key)) fail();
 else {
   const s = document.createElement('script');
   s.src = 'https://luxflow.receptionistportal.com/embed.js?key=' + key;
