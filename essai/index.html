@@ -6,12 +6,23 @@
 <title>Votre assistant, en démonstration</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LuxFlow">
+<meta property="og:title" content="Essayez votre assistant">
+<meta property="og:description" content="Écrivez-lui comme si vous étiez un client, dans la langue que vous voulez.">
+<meta property="og:image" content="https://luxflowlu.github.io/card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo LuxFlow">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
 <style>
-:root{--ink:#10202e;--muted:#4b5b69;--red:#d8232a;--sky:#00a3e0;--pale:#e8f6fc;--line:#d5e2ea}
+:root{--ink:#0f1720;--muted:#4b5b69;--red:#d8232a;--sky:#00a3e0;--pale:#e8f6fc;--line:#d5e2ea}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:620px;margin:0 auto;padding:20px 16px 32px}
-.brand{font-weight:700;font-size:18px}
+.brand{display:block}
 h1{font-size:clamp(28px,8vw,40px);line-height:1.08;margin:18px 0 8px}
 p{margin:0 0 16px;color:var(--muted)}
 button{font:inherit;font-weight:700;font-size:19px;width:100%;padding:18px;border:0;border-radius:14px;background:var(--ink);color:#fff;cursor:pointer}
@@ -23,17 +34,17 @@ footer{border-top:4px solid var(--red);margin-top:28px;padding-top:14px;font-siz
 </head>
 <body>
 <main>
-  <div class="brand">LuxFlow</div>
+  <svg class="brand" viewBox="92 92 1771 328" width="173" height="32" role="img" aria-label="LuxFlow"><g transform="translate(124.33 124.33) scale(0.49498)"><path d="M172.0 0.0H324.0C419.0 0.0 496.0 77.0 496.0 172.0V282.0" fill="none" stroke="#00A1DE" stroke-width="130" stroke-linecap="round" stroke-linejoin="round"/><path d="M0.0 142.0V532.0L136.0 424.0H324.0" fill="none" stroke="#0F1720" stroke-width="130" stroke-linecap="round" stroke-linejoin="round"/></g><path transform="translate(463.58 366.38) scale(0.29728)" d="M79.5 0V-687.3H270.6V-155.2H663.9V0ZM944.2 12Q844.7 12 792.8 -39.1Q740.9 -90.1 740.9 -193.6V-527.3H914.8V-217.9Q914.8 -193.8 921.3 -175.4Q927.7 -157.1 939.9 -145.1Q952.1 -133.1 970.4 -127.1Q988.7 -121.1 1011.5 -121.1Q1045.4 -121.1 1072.6 -135.8Q1099.7 -150.6 1115.7 -176.5Q1131.6 -202.5 1131.6 -235V-527.3H1305.5V0H1163.6L1152.3 -81.4H1144.4Q1121.5 -49.8 1089.7 -29.1Q1057.8 -8.3 1020.6 1.8Q983.4 12 944.2 12ZM1370.2 0 1595 -276.5 1388.7 -527.3H1602.6L1714.5 -378H1719.9L1831.8 -527.3H2032.8L1824.3 -274.1L2045.5 0H1833.4L1705.6 -172.1H1700.2L1571.9 0ZM2121.5 0V-687.3H2720.6V-541.9H2312.6V-398.2H2673.6V-254.8H2312.6V0ZM2815.6 0V-724.3H2989.5V0ZM3399.5 12Q3303.1 12 3233 -18.4Q3162.9 -48.7 3124.8 -110Q3086.8 -171.2 3086.8 -263.8Q3086.8 -357 3124.8 -418Q3162.9 -479 3233 -509.2Q3303.1 -539.3 3399.5 -539.3Q3496.1 -539.3 3566.3 -509.2Q3636.4 -479 3674.4 -418Q3712.5 -357 3712.5 -263.8Q3712.5 -171.2 3674.4 -110Q3636.4 -48.7 3566.3 -18.4Q3496.1 12 3399.5 12ZM3399.5 -110.1Q3445.8 -110.1 3475.9 -126.8Q3505.9 -143.5 3520.3 -174.7Q3534.7 -205.9 3534.7 -249.1V-278.1Q3534.7 -321.6 3520.3 -352.8Q3505.9 -384 3475.9 -400.6Q3445.8 -417.2 3399.5 -417.2Q3353.1 -417.2 3323.2 -400.6Q3293.3 -384 3278.9 -352.8Q3264.5 -321.6 3264.5 -278.1V-249.1Q3264.5 -205.9 3278.9 -174.7Q3293.3 -143.5 3323.2 -126.8Q3353.1 -110.1 3399.5 -110.1ZM3950.5 0 3747.8 -527.3H3934L4005.4 -298.5Q4011.5 -280.6 4017.4 -258.5Q4023.3 -236.4 4028.8 -216.1Q4034.2 -195.8 4037.4 -182.5H4044.9Q4049.5 -199.6 4054.8 -220Q4060.1 -240.3 4065.9 -260.9Q4071.6 -281.5 4076.4 -298.7L4143 -527.3H4329.1L4395.4 -298.2Q4399.2 -285.9 4404.5 -265.1Q4409.8 -244.2 4415.6 -222.2Q4421.3 -200.1 4425.6 -182.5H4432.8Q4436.9 -198.3 4442.5 -219.2Q4448.2 -240 4454.2 -261Q4460.3 -282 4464.6 -297.4L4536.6 -527.3H4708.3L4505.4 0H4331.2L4265 -223.4Q4259.4 -242.7 4253.1 -264.9Q4246.8 -287.1 4241.3 -307.7Q4235.9 -328.4 4232.2 -342.6H4226Q4223.3 -330.6 4218.1 -311.2Q4212.9 -291.8 4206.7 -269Q4200.5 -246.2 4193.6 -222.9L4127.4 0Z" fill="#0F1720"/></svg>
   <section id="ok">
     <h1>Écrivez-lui comme si vous étiez un client</h1>
-    <p>Demandez un prix, un horaire ou un rendez-vous, dans la langue que vous voulez. L'assistant connaît déjà votre site.</p>
+    <p>Demandez un prix, un horaire ou un rendez-vous, dans la langue que vous voulez. L'assistant connaît déjà vos horaires et vos services.</p>
     <button id="open" disabled>Chargement…</button>
   </section>
   <section id="bad" hidden>
     <h1>Ce lien ne marche pas</h1>
     <p>Il est incomplet ou n'est plus actif. Écrivez-moi et je vous en envoie un nouveau.</p>
   </section>
-  <footer>Démonstration privée préparée par LuxFlow, à partir des informations publiques de votre site. L'assistant est une IA. N'écrivez pas de vraies données de clients.<br>Danny, LuxFlow : danny.luxflow@gmail.com</footer>
+  <footer>Démonstration privée préparée par LuxFlow, à partir d'informations publiques. L'assistant est une IA. N'écrivez pas de vraies données de clients.<br>Danny, LuxFlow : danny.luxflow@gmail.com</footer>
 </main>
 <script>
 // The part after # is the assistant's public widget key. It never reaches the server's logs.
