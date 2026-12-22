@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Votre assistant, en démonstration</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>
+:root{--ink:#10202e;--muted:#4b5b69;--red:#d8232a;--sky:#00a3e0;--pale:#e8f6fc;--line:#d5e2ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:620px;margin:0 auto;padding:20px 16px 32px}
+.brand{font-weight:700;font-size:18px}
+h1{font-size:clamp(28px,8vw,40px);line-height:1.08;margin:18px 0 8px}
+p{margin:0 0 16px;color:var(--muted)}
+button{font:inherit;font-weight:700;font-size:19px;width:100%;padding:18px;border:0;border-radius:14px;background:var(--ink);color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+footer{border-top:4px solid var(--red);margin-top:28px;padding-top:14px;font-size:16px;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">LuxFlow</div>
+  <section id="ok">
+    <h1>Écrivez-lui comme si vous étiez un client</h1>
+    <p>Demandez un prix, un horaire ou un rendez-vous, dans la langue que vous voulez. L'assistant connaît déjà votre site.</p>
+    <button id="open" disabled>Chargement…</button>
+  </section>
+  <section id="bad" hidden>
+    <h1>Ce lien ne marche pas</h1>
+    <p>Il est incomplet ou n'est plus actif. Écrivez-moi et je vous en envoie un nouveau.</p>
+  </section>
+  <footer>Démonstration privée préparée par LuxFlow, à partir des informations publiques de votre site. L'assistant est une IA. N'écrivez pas de vraies données de clients.<br>Danny, LuxFlow : danny.luxflow@gmail.com</footer>
+</main>
+<script>
+// The part after # is the assistant's public widget key. It never reaches the server's logs.
+const key = decodeURIComponent(location.hash.slice(1));
+const button = document.getElementById('open');
+const fail = () => { document.getElementById('ok').hidden = true; document.getElementById('bad').hidden = false; };
+addEventListener('hashchange', () => location.reload());
+if (!/^wk_live_[A-Za-z0-9]{16,64}$/.test(key)) fail();
+else {
+  const s = document.createElement('script');
+  s.src = 'https://luxflow.receptionistportal.com/embed.js?key=' + key;
+  s.dataset.widgetKey = key;
+  s.onerror = fail;
+  s.onload = () => {
+    if (!window.LobbyStack) return fail();
+    button.disabled = false;
+    button.textContent = 'Ouvrir le chat';
+    button.onclick = () => window.LobbyStack.open();
+  };
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
