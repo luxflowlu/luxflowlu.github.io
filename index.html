@@ -48,13 +48,14 @@ footer{border-top:4px solid var(--red);margin-top:28px;padding-top:14px;font-siz
     <div class="pick">
       <button data-bot="garage"><b>Garage</b><span>Entretien, freins, pneus, voyant allumé</span></button>
       <button data-bot="occasion"><b>Voitures d'occasion</b><span>Voiture dispo, essai, reprise</span></button>
+      <button data-bot="agence"><b>Agence immobilière</b><span>Location, visite, estimation</span></button>
     </div>
   </section>
   <section id="demo" hidden>
     <h1 id="title" translate="no"></h1>
     <p class="try" id="idea"></p>
     <button class="open" id="open" disabled>Chargement…</button>
-    <button class="back" id="back">Voir l'autre exemple</button>
+    <button class="back" id="back">Voir les autres exemples</button>
   </section>
   <section id="private" hidden>
     <h1>Écrivez-lui comme si vous étiez un client</h1>
@@ -69,10 +70,11 @@ footer{border-top:4px solid var(--red);margin-top:28px;padding-top:14px;font-siz
   <footer id="footPublic">Entreprises fictives, pour la démonstration. N'écrivez pas de vraies données personnelles.<br>Danny, LuxFlow : danny.luxflow@gmail.com</footer>
 </main>
 <script>
-// Two fictional companies anyone can try (LobbyStack, 50 free chats a month in total).
+// Three fictional companies anyone can try (LobbyStack, 50 free chats a month in total).
 const BOTS = {
-  garage:   {key: 'wk_live_vAIOEcX_843AEzaitxuC4lkqeizAm91M', title: 'Garage Moderne', idea: 'Essayez : « J\'ai un voyant orange depuis ce matin »'},
-  occasion: {key: 'wk_live_A2UTvcBFVfx_Np3QNKu-MRXqJtas93on', title: 'AutoPlus Occasions', idea: 'Essayez : « La Golf est encore dispo ? »'}
+  garage:   {key: 'wk_live_vAIOEcX_843AEzaitxuC4lkqeizAm91M', title: 'Garage Moderne', idea: 'Essayez : « J\'ai un voyant orange depuis ce matin »'},
+  occasion: {key: 'wk_live_A2UTvcBFVfx_Np3QNKu-MRXqJtas93on', title: 'AutoPlus Occasions', idea: 'Essayez : « La Golf est encore dispo ? »'},
+  agence:   {key: 'wk_live_gwlfQwE-ShDoraErxuqzwrlmCBMl5jlJ', title: 'Immo Moderne', idea: 'Essayez : « Le studio à Esch est encore libre ? »'}
 };
 // Private demos. The link holds a short name, this list only a code made from it.
 const PRIVATE = {
